@@ -111,16 +111,16 @@ def shortest_path(source, target):
         if frontier.empty():
             raise Exception("no solution")
 
-        searchedNode = frontier.remove()
-        explored_set.add(searchedNode)
+        searched_Node = frontier.remove()
+        explored_set.add(searched_Node)
 
-        neighbors = neighbors_for_person(searchedNode.state)
+        neighbors = neighbors_for_person(searched_Node.state)
 
 
         for movie_id, person_id in neighbors:
             
             if not frontier.contains_state(person_id) and person_id not in explored_set:
-                child = Node(state=person_id, parent=searchedNode, action=movie_id)
+                child = Node(state=person_id, parent=searched_Node, action=movie_id)
                 frontier.add(child)
         
         for node in frontier.frontier:
@@ -128,12 +128,12 @@ def shortest_path(source, target):
                 path_tuples = []
 
                 path_tuples.append((node.action, target))
-                if searchedNode.parent is None:
-                    path_tuples.append((searchedNode.action, searchedNode.state))
+                if searched_Node.parent is None:
+                    path_tuples.append((searched_Node.action, searched_Node.state))
                 else:
-                    while searchedNode.parent is not None:
-                        path_tuples.append((searchedNode.action, searchedNode.state))
-                        searchedNode = searchedNode.parent
+                    while searched_Node.parent is not None:
+                        path_tuples.append((searched_Node.action, searched_Node.state))
+                        searched_Node = searched_Node.parent
                     
                 path_tuples.reverse()
 
